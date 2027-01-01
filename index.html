@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تتبع حالة جهازك | FixHub</title>
+  <title>تتبع حالة جهازك | تكة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -207,7 +207,7 @@
   <div class="container">
     <div class="header">
       <div class="shop-logo" id="shopLogo">🔧</div>
-      <h1 id="shopName">FixHub</h1>
+      <h1 id="shopName">تكة</h1>
       <p>متابعة حالة صيانة جهازك لحظة بلحظة</p>
     </div>
 
@@ -264,7 +264,7 @@
       </a>
     </div>
 
-    <div class="footer">FixHub © 2026</div>
+    <div class="footer" id="footerText">تكة © 2026</div>
   </div>
 
   <script>
@@ -335,10 +335,12 @@
     }
 
     function renderReceipt(r) {
-      // اسم الورشة والشعار (Multi-Tenant)
-      const shopName = r.shop_name || 'مركز الصيانة';
+      // اسم الورشة والشعار والفوتر (Multi-Tenant)
+      const shopName = r.shop_name || 'تكة';
       document.getElementById('shopName').textContent = shopName;
       document.title = `تتبع جهازك | ${shopName}`;
+      document.getElementById('footerText').textContent = `${shopName} © 2026`;
+
       const logoEl = document.getElementById('shopLogo');
       if (r.shop_logo) {
         logoEl.innerHTML = `<img src="${r.shop_logo}" alt="${shopName}" />`;
